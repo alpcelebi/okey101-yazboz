@@ -1,0 +1,26 @@
+# Build outputs
+bin/
+obj/
+
+# Old backup
+old_rn_backup/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# IDE
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Keystore (sensitive)
+*.keystore
+*.jks
+
+# Large files
+*.aab
+*.apk

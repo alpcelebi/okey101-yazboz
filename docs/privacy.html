@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Okey 101 Yaz Boz Gizlilik Politikası">
+    <title>Gizlilik Politikası - Okey 101 Yaz Boz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10B981;
+            --bg-dark: #0F172A;
+            --bg-card: #1E293B;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --gradient-1: linear-gradient(135deg, #10B981 0%, #6366F1 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+
+        header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-left: 24px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .last-updated {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .section h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section h2 .icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .section ul {
+            color: var(--text-secondary);
+            padding-left: 24px;
+            margin-top: 12px;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .highlight-box p {
+            color: var(--primary);
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .contact-box {
+            background: var(--gradient-1);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .contact-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .contact-box p {
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .contact-box a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            display: inline-block;
+            transition: background 0.3s ease;
+        }
+
+        .contact-box a:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        footer {
+            padding: 40px 24px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .container {
+                padding: 40px 16px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo-icon">🎯</div>
+            Okey 101 Yaz Boz
+        </a>
+        <nav>
+            <a href="index.html">Ana Sayfa</a>
+            <a href="index.html#features">Özellikler</a>
+            <a href="index.html#download">İndir</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>🔒 Gizlilik Politikası</h1>
+        <p class="last-updated">Son güncelleme: 9 Şubat 2025</p>
+
+        <div class="section">
+            <h2><span class="icon">📋</span> Genel Bakış</h2>
+            <p>Okey 101 Yaz Boz uygulaması ("Uygulama") kullanıcı gizliliğine saygı gösterir. Bu gizlilik politikası,
+                uygulamamızı kullanırken bilgilerinizin nasıl toplandığını, kullanıldığını ve korunduğunu açıklar.</p>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">📊</span> Toplanan Veriler</h2>
+            <p>Bu uygulama <strong>kişisel veri toplamaz</strong>. Oyun sırasında girdiğiniz tüm bilgiler (oyuncu
+                isimleri, skorlar, oyun geçmişi) yalnızca cihazınızda yerel olarak saklanır.</p>
+            <div class="highlight-box">
+                <p>✓ Verileriniz cihazınızdan asla çıkmaz ve hiçbir sunucuya gönderilmez.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">🤝</span> Veri Paylaşımı</h2>
+            <p>Kişisel verilerinizi üçüncü taraflarla paylaşmıyoruz çünkü herhangi bir kişisel veri toplamıyoruz.</p>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">📢</span> Reklamlar</h2>
+            <p>Uygulamamız Google AdMob tarafından sağlanan reklamlar gösterebilir. AdMob, reklam sunumu için aşağıdaki
+                bilgileri toplayabilir:</p>
+            <ul>
+                <li>Reklam kimlikleri (Advertising ID)</li>
+                <li>Cihaz bilgileri</li>
+                <li>IP adresi (konum tahmini için)</li>
+            </ul>
+            <p>AdMob'un gizlilik politikası için: <a href="https://policies.google.com/privacy" target="_blank"
+                    style="color: var(--primary);">Google Gizlilik Politikası</a></p>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">👶</span> Çocukların Gizliliği</h2>
+            <p>Bu uygulama çocuklara yönelik değildir. 13 yaş altı kullanıcılardan kasıtlı olarak kişisel bilgi
+                toplamıyoruz. Eğer bir ebeveyn veya vasi iseniz ve çocuğunuzun bize kişisel bilgi verdiğini
+                düşünüyorsanız, lütfen bizimle iletişime geçin.</p>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">🔐</span> Veri Güvenliği</h2>
+            <p>Uygulama verileri cihazınızda yerel olarak saklanır. Verilerinizin güvenliği, cihazınızın güvenlik
+                ayarlarına bağlıdır. Uygulamayı sildiğinizde tüm yerel veriler de silinir.</p>
+        </div>
+
+        <div class="section">
+            <h2><span class="icon">🔄</span> Politika Değişiklikleri</h2>
+            <p>Bu gizlilik politikasını zaman zaman güncelleyebiliriz. Herhangi bir değişiklik bu sayfada
+                yayınlanacaktır. Değişikliklerden haberdar olmak için bu sayfayı düzenli olarak kontrol etmenizi
+                öneririz.</p>
+        </div>
+
+        <div class="contact-box">
+            <h3>📞 İletişim</h3>
+            <p>Gizlilik politikamız hakkında sorularınız varsa bizimle iletişime geçebilirsiniz:</p>
+            <a href="mailto:alpcelebi@outlook.com">alpcelebi@outlook.com</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 Okey 101 Yaz Boz. Tüm hakları saklıdır.</p>
+        <p><a href="index.html">Ana Sayfa</a></p>
+    </footer>
+</body>
+
+</html>
