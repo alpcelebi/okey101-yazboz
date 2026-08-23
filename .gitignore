@@ -16,11 +16,34 @@ old_rn_backup/
 # OS files
 .DS_Store
 Thumbs.db
+# Build outputs
+bin/
+obj/
+
+# Old backup
+old_rn_backup/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# IDE
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
 
 # Keystore (sensitive)
 *.keystore
 *.jks
+KEYSTORE_BILGILERI.txt
 
 # Large files
 *.aab
 *.apk
+*.ipa
+
+# Artifacts
+artifacts/

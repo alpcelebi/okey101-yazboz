@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Okey101Hesapla.Views.HistoryPage"
+             Title="Oyun Geçmişi">
+    <ContentPage.BackgroundColor>
+        <AppThemeBinding Light="{StaticResource PageBgLight}" Dark="{StaticResource PageBgDark}" />
+    </ContentPage.BackgroundColor>
+
+    <Grid RowDefinitions="Auto,*" Padding="18">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+            <Button Text="←" Clicked="BackButton_Clicked" WidthRequest="42" HeightRequest="42" Padding="0" CornerRadius="12">
+                <Button.BackgroundColor>
+                    <AppThemeBinding Light="{StaticResource SurfaceAltLight}" Dark="{StaticResource SurfaceAltDark}" />
+                </Button.BackgroundColor>
+                <Button.TextColor>
+                    <AppThemeBinding Light="{StaticResource TextPrimaryLight}" Dark="{StaticResource TextPrimaryDark}" />
+                </Button.TextColor>
+            </Button>
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                <Label Text="Oyun Geçmişi" FontSize="24" FontAttributes="Bold">
+                    <Label.TextColor>
+                        <AppThemeBinding Light="{StaticResource TextPrimaryLight}" Dark="{StaticResource TextPrimaryDark}" />
+                    </Label.TextColor>
+                </Label>
+                <Label Text="Tamamlanan oyunların sonuçları" FontSize="13">
+                    <Label.TextColor>
+                        <AppThemeBinding Light="{StaticResource TextSecondaryLight}" Dark="{StaticResource TextSecondaryDark}" />
+                    </Label.TextColor>
+                </Label>
+            </VerticalStackLayout>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <CollectionView ItemsSource="{Binding Games}" SelectionMode="Single" SelectionChanged="Games_SelectionChanged" Margin="0,20,0,0" IsVisible="{Binding HasGames}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeThickness="0" Padding="16" Margin="0,0,0,12">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+                            <Border.BackgroundColor>
+                                <AppThemeBinding Light="{StaticResource SurfaceLight}" Dark="{StaticResource SurfaceDark}" />
+                            </Border.BackgroundColor>
+                            <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding DateText}" FontSize="13">
+                                        <Label.TextColor>
+                                            <AppThemeBinding Light="{StaticResource TextSecondaryLight}" Dark="{StaticResource TextSecondaryDark}" />
+                                        </Label.TextColor>
+                                    </Label>
+                                    <Label Grid.Column="1" Text="{Binding ModeText}" FontSize="13" FontAttributes="Bold">
+                                        <Label.TextColor>
+                                            <AppThemeBinding Light="{StaticResource PrimaryLight}" Dark="{StaticResource PrimaryDark}" />
+                                        </Label.TextColor>
+                                    </Label>
+                                </Grid>
+                                <Label Grid.Row="1" Text="{Binding WinnerText}" FontSize="18" FontAttributes="Bold">
+                                    <Label.TextColor>
+                                        <AppThemeBinding Light="{StaticResource TextPrimaryLight}" Dark="{StaticResource TextPrimaryDark}" />
+                                    </Label.TextColor>
+                                </Label>
+                                <Label Grid.Row="2" Text="{Binding ResultsText}" FontSize="14" LineBreakMode="TailTruncation">
+                                    <Label.TextColor>
+                                        <AppThemeBinding Light="{StaticResource TextSecondaryLight}" Dark="{StaticResource TextSecondaryDark}" />
+                                    </Label.TextColor>
+                                </Label>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <VerticalStackLayout IsVisible="{Binding IsEmpty}" HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                <Label Text="🏆" FontSize="48" HorizontalOptions="Center" />
+                <Label Text="Henüz tamamlanan oyun yok" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center">
+                    <Label.TextColor>
+                        <AppThemeBinding Light="{StaticResource TextPrimaryLight}" Dark="{StaticResource TextPrimaryDark}" />
+                    </Label.TextColor>
+                </Label>
+                <Label Text="Bir oyun bittiğinde sonuç burada saklanır." FontSize="14" HorizontalOptions="Center">
+                    <Label.TextColor>
+                        <AppThemeBinding Light="{StaticResource TextSecondaryLight}" Dark="{StaticResource TextSecondaryDark}" />
+                    </Label.TextColor>
+                </Label>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

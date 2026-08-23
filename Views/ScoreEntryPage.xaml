@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Okey101Hesapla.Views.ScoreEntryPage"
+             x:Name="scoreEntryPage"
+             Title="Hızlı Skor Girişi">
+    <ContentPage.BackgroundColor>
+        <AppThemeBinding Light="{StaticResource PageBgLight}" Dark="{StaticResource PageBgDark}" />
+    </ContentPage.BackgroundColor>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="14">
+        <VerticalStackLayout Spacing="4">
+            <Label Text="Hızlı Skor Girişi" FontSize="24" FontAttributes="Bold">
+                <Label.TextColor>
+                    <AppThemeBinding Light="{StaticResource TextPrimaryLight}" Dark="{StaticResource TextPrimaryDark}" />
+                </Label.TextColor>
+            </Label>
+            <Label Text="{Binding Subtitle}" FontSize="13">
+                <Label.TextColor>
+                    <AppThemeBinding Light="{StaticResource TextSecondaryLight}" Dark="{StaticResource TextSecondaryDark}" />
+                </Label.TextColor>
+            </Label>
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="10">
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Items}" Spacing="10">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border StrokeThickness="1" Padding="12">
+                                <Border.Stroke>
+                                    <AppThemeBinding Light="{StaticResource BorderLight}" Dark="{StaticResource BorderDark}" />
+                                </Border.Stroke>
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="14" />
+                                </Border.StrokeShape>
+                                <Border.BackgroundColor>
+                                    <AppThemeBinding Light="{StaticResource SurfaceLight}" Dark="{StaticResource SurfaceDark}" />
+                                </Border.BackgroundColor>
+
+                                <VerticalStackLayout Spacing="9">
+                                    <Grid ColumnDefinitions="*,104" ColumnSpacing="10">
+                                        <VerticalStackLayout Spacing="1" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold">
+                                                <Label.TextColor>
+                                                    <AppThemeBinding Light="{StaticResource TextPrimaryLight}" Dark="{StaticResource TextPrimaryDark}" />
+                                                </Label.TextColor>
+                                            </Label>
+                                            <Label Text="−808 ile +808 arası" FontSize="11">
+                                                <Label.TextColor>
+                                                    <AppThemeBinding Light="{StaticResource TextSecondaryLight}" Dark="{StaticResource TextSecondaryDark}" />
+                                                </Label.TextColor>
+                                            </Label>
+                                        </VerticalStackLayout>
+                                        <Entry Grid.Column="1"
+                                               Text="{Binding ScoreText}"
+                                               Keyboard="Text"
+                                               HorizontalTextAlignment="Center"
+                                               FontSize="21"
+                                               FontAttributes="Bold"
+                                               MaxLength="4"
+                                               Placeholder="0">
+                                            <Entry.TextColor>
+                                                <AppThemeBinding Light="{StaticResource TextPrimaryLight}" Dark="{StaticResource TextPrimaryDark}" />
+                                            </Entry.TextColor>
+                                        </Entry>
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+                                        <Button Text="+101" CommandParameter="{Binding .}" Clicked="Plus101Button_Clicked"
+                                                HeightRequest="38" MinimumHeightRequest="38" Padding="2,0" CornerRadius="10"
+                                                FontSize="12" FontAttributes="Bold" />
+                                        <Button Grid.Column="1" Text="+202" CommandParameter="{Binding .}" Clicked="Plus202Button_Clicked"
+                                                HeightRequest="38" MinimumHeightRequest="38" Padding="2,0" CornerRadius="10"
+                                                FontSize="12" FontAttributes="Bold" />
+                                        <Button Grid.Column="2" Text="−101" CommandParameter="{Binding .}" Clicked="Minus101Button_Clicked"
+                                                HeightRequest="38" MinimumHeightRequest="38" Padding="2,0" CornerRadius="10"
+                                                FontSize="12" FontAttributes="Bold" />
+                                        <Button Grid.Column="3" Text="🀄 Okey" CommandParameter="{Binding .}" Clicked="OkeyFinishButton_Clicked"
+                                                HeightRequest="38" MinimumHeightRequest="38" Padding="2,0" CornerRadius="10"
+                                                BackgroundColor="{StaticResource Primary}" TextColor="White"
+                                                FontSize="11" FontAttributes="Bold" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Border StrokeThickness="1" Padding="13" Margin="0,2,0,0">
+                    <Border.Stroke>
+                        <AppThemeBinding Light="{StaticResource BorderLight}" Dark="{StaticResource BorderDark}" />
+                    </Border.Stroke>
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <Border.BackgroundColor>
+                        <AppThemeBinding Light="{StaticResource SurfaceLight}" Dark="{StaticResource SurfaceDark}" />
+                    </Border.BackgroundColor>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="El bilgisi (isteğe bağlı)" FontAttributes="Bold" FontSize="15">
+                            <Label.TextColor>
+                                <AppThemeBinding Light="{StaticResource TextPrimaryLight}" Dark="{StaticResource TextPrimaryDark}" />
+                            </Label.TextColor>
+                        </Label>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Picker Title="Eli bitiren"
+                                    ItemsSource="{Binding WinnerOptions}"
+                                    ItemDisplayBinding="{Binding Name}"
+                                    SelectedItem="{Binding SelectedWinner}" />
+                            <Picker Grid.Column="1"
+                                    Title="Bitiş türü"
+                                    ItemsSource="{Binding FinishTypes}"
+                                    SelectedItem="{Binding SelectedFinishType}" />
+                        </Grid>
+                        <Editor Text="{Binding NoteText}"
+                                Placeholder="Kısa not: Bu puan neden yazıldı?"
+                                MaxLength="120"
+                                AutoSize="TextChanges"
+                                MinimumHeightRequest="54" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Text="Vazgeç" Clicked="CancelButton_Clicked" CornerRadius="12">
+                <Button.BackgroundColor>
+                    <AppThemeBinding Light="{StaticResource SurfaceAltLight}" Dark="{StaticResource SurfaceAltDark}" />
+                </Button.BackgroundColor>
+                <Button.TextColor>
+                    <AppThemeBinding Light="{StaticResource TextPrimaryLight}" Dark="{StaticResource TextPrimaryDark}" />
+                </Button.TextColor>
+            </Button>
+            <Button Grid.Column="1" Text="Skorları Kaydet" Clicked="SaveButton_Clicked"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="12" FontAttributes="Bold" />
+        </Grid>
+    </Grid>
+</ContentPage>

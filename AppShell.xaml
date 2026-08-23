@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Okey101Hesapla.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Okey101Hesapla"
+    xmlns:views="clr-namespace:Okey101Hesapla.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="False"
+    Title="Okey 101 Hesapla">
+
+    <Shell.BackgroundColor>
+        <AppThemeBinding Light="{StaticResource SurfaceLight}" Dark="{StaticResource SurfaceDark}"/>
+    </Shell.BackgroundColor>
+    <Shell.ForegroundColor>
+        <AppThemeBinding Light="{StaticResource TextPrimaryLight}" Dark="{StaticResource TextPrimaryDark}"/>
+    </Shell.ForegroundColor>
+    <Shell.TitleColor>
+        <AppThemeBinding Light="{StaticResource TextPrimaryLight}" Dark="{StaticResource TextPrimaryDark}"/>
+    </Shell.TitleColor>
+
+    <ShellContent
+        Title="Ana Sayfa"
+        ContentTemplate="{DataTemplate views:MainPage}"
+        Route="MainPage" />
+
+</Shell>

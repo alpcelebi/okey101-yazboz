@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ============================================= -->
+    <!-- OKEY 101 - TEMA RENKLERİ (Light/Dark)         -->
+    <!-- AppThemeBinding ile otomatik tema geçişi       -->
+    <!-- ============================================= -->
+
+    <!-- Ana Renkler -->
+    <Color x:Key="Primary">#0F766E</Color>
+    <Color x:Key="PrimaryLight">#2DD4BF</Color>
+    <Color x:Key="PrimaryDark">#115E59</Color>
+
+    <!-- Sabit Renkler -->
+    <Color x:Key="White">White</Color>
+    <Color x:Key="Black">Black</Color>
+
+    <!-- Tema Bağımlı Renkler -->
+    <Color x:Key="PageBgDark">#071411</Color>
+    <Color x:Key="PageBgLight">#F3F7F6</Color>
+
+    <Color x:Key="SurfaceDark">#0D211D</Color>
+    <Color x:Key="SurfaceLight">#FFFFFF</Color>
+
+    <Color x:Key="SurfaceAltDark">#14302B</Color>
+    <Color x:Key="SurfaceAltLight">#E7F0EE</Color>
+
+    <Color x:Key="SurfaceHoverDark">#1B4039</Color>
+    <Color x:Key="SurfaceHoverLight">#D5E5E1</Color>
+
+    <Color x:Key="BorderDark">#2A514A</Color>
+    <Color x:Key="BorderLight">#C6D9D4</Color>
+
+    <Color x:Key="TextPrimaryDark">#EDF7F5</Color>
+    <Color x:Key="TextPrimaryLight">#14201E</Color>
+
+    <Color x:Key="TextSecondaryDark">#9EB9B3</Color>
+    <Color x:Key="TextSecondaryLight">#526A65</Color>
+
+    <!-- Skor Renkleri (Okey'de düşük skor iyi) -->
+    <Color x:Key="ScoreNegativeDark">#4ADE80</Color>
+    <Color x:Key="ScoreNegativeLight">#15803D</Color>
+
+    <Color x:Key="ScorePositiveDark">#FB7185</Color>
+    <Color x:Key="ScorePositiveLight">#BE123C</Color>
+
+    <Color x:Key="ScoreZeroDark">#9EB9B3</Color>
+    <Color x:Key="ScoreZeroLight">#64748B</Color>
+
+    <!-- Lider / Altın -->
+    <Color x:Key="GoldDark">#FBBF24</Color>
+    <Color x:Key="GoldLight">#A16207</Color>
+
+    <!-- Tamamlanmış El Arka Planı -->
+    <Color x:Key="CompletedBgDark">#091A17</Color>
+    <Color x:Key="CompletedBgLight">#EDF4F2</Color>
+
+    <!-- Sıradaki El Vurgu -->
+    <Color x:Key="NextRoundBorderDark">#2DD4BF</Color>
+    <Color x:Key="NextRoundBorderLight">#0F766E</Color>
+    <Color x:Key="NextRoundBgDark">#0B2D27</Color>
+    <Color x:Key="NextRoundBgLight">#E3F5F1</Color>
+
+    <!-- Oyuncu Avatar Renkleri -->
+    <Color x:Key="Avatar1">#0F766E</Color>
+    <Color x:Key="Avatar2">#2563EB</Color>
+    <Color x:Key="Avatar3">#D97706</Color>
+    <Color x:Key="Avatar4">#E11D48</Color>
+    <Color x:Key="Avatar5">#0891B2</Color>
+    <Color x:Key="Avatar6">#EA580C</Color>
+
+    <!-- Shadow -->
+    <Color x:Key="ShadowDark">#000000</Color>
+    <Color x:Key="ShadowLight">#14201E33</Color>
+
+    <!-- Gray Scale (uyumluluk) -->
+    <Color x:Key="Gray100">#E1E1E1</Color>
+    <Color x:Key="Gray200">#C8C8C8</Color>
+    <Color x:Key="Gray300">#ACACAC</Color>
+    <Color x:Key="Gray400">#919191</Color>
+    <Color x:Key="Gray500">#6E6E6E</Color>
+    <Color x:Key="Gray600">#404040</Color>
+    <Color x:Key="Gray900">#212121</Color>
+    <Color x:Key="Gray950">#141414</Color>
+
+    <!-- Brushes -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}"/>
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}"/>
+
+    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}"/>
+    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}"/>
+    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}"/>
+    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}"/>
+    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}"/>
+    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
+    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
+    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+</ResourceDictionary>
